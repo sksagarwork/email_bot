@@ -1,0 +1,22 @@
+name: Daily Email Bot
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 ddgs
+      - name: Run sender
+        env:
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+        run: python3 auto_sender.py
