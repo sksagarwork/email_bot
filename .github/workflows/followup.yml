@@ -1,0 +1,22 @@
+name: Daily Follow‑up
+
+on:
+  schedule:
+    - cron: '0 10 * * *'   # 10 AM UTC daily
+  workflow_dispatch:
+
+jobs:
+  followup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 ddgs
+      - name: Run follow‑up
+        env:
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+        run: python3 followup.py
